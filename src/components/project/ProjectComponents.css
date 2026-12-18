@@ -361,13 +361,12 @@
   max-width: 280px;
 }
 
-/* Images fill the figure width but are never taller than 96vh (the proportions
-   hold: width shrinks with the height). Centred when narrower than the figure. */
+/* Images fill the figure width (capped at 1200px by the single-image figure) and
+   keep their proportions. There's no height cap: the card grows with the image. */
 .pc-image-fig img {
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: 96vh;
   display: block;
 }
 
@@ -375,6 +374,15 @@
   font-size: 14px;
   color: #7B7B89;
   text-align: center;
+}
+
+/* Image cards are at least 90vh tall, with the content centred in them. They grow
+   past that with the content (1200px max width, no max height). ImageSplit shares
+   .pc-image-card, so it's excluded. */
+.pc-image-card:not(:has(.pc-split-grid)) {
+  min-height: 90vh;
+  align-items: center;
+  align-content: center;
 }
 
 .pc-image-card--single .pc-image-fig {
