@@ -1,9 +1,11 @@
 import ProjectHero from '../components/project/ProjectHero'
+import ProjectNewHero from '../components/project/ProjectNewHero'
 import ProjectTopline from '../components/project/ProjectTopline'
 import ProjectText from '../components/project/ProjectText'
 import ProjectCallout from '../components/project/ProjectCallout'
 import ProjectImage from '../components/project/ProjectImage'
 import ProjectImageSplit from '../components/project/ProjectImageSplit'
+import ProjectStickyScreens from '../components/project/ProjectStickyScreens'
 import ProjectMetrics from '../components/project/ProjectMetrics'
 import ProjectHypothesis from '../components/project/ProjectHypothesis'
 import ProjectImpact from '../components/project/ProjectImpact'
@@ -39,6 +41,21 @@ export const BLOCKS = {
           fullWidth={p.fullWidth}
         />
       </div>
+    ),
+  },
+  NewHero: {
+    render: (p, ctx) => (
+      <ProjectNewHero
+        title={ctx.text('title', { placeholder: 'Project title' })}
+        subtitle={ctx.text('subtitle', { placeholder: 'Summary', multiline: true })}
+        details={(p.details ?? []).map((d, i) => ({
+          label: listText(ctx, 'details', i, 'label', d.label, 'Label'),
+          value: listText(ctx, 'details', i, 'value', d.value, 'Value'),
+        }))}
+        image={p.image?.src ? p.image : undefined}
+        background={p.background || undefined}
+        wide={p.wide}
+      />
     ),
   },
   Topline: {
@@ -101,6 +118,11 @@ export const BLOCKS = {
       />
     ),
   },
+  StickyScreens: {
+    render: (p, ctx) => (
+      <ProjectStickyScreens caption={ctx.text('caption', { placeholder: 'Title (optional)' })} />
+    ),
+  },
   BackButton: {
     render: () => <ProjectBackButton />,
   },
@@ -130,6 +152,13 @@ export const STYLE_TARGETS = {
     sidePadding: { sel: '.pc-hero-section', prop: 'padding-inline' },
     minHeight: { sel: '.pc-intro-wrapper', prop: 'min-height' },
     radius: { sel: '.pc-hero', prop: 'border-radius' },
+  },
+  NewHero: {
+    ...outer('.pc-newhero-section'),
+    ...card('.pc-newhero'),
+    minHeight: { sel: '.pc-newhero', prop: 'min-height' },
+    maxWidth: { sel: '.pc-newhero-content', prop: 'max-width' },
+    gap: { sel: '.pc-newhero-content', prop: 'gap' },
   },
   Topline: {
     ...outer('.pc-topline-section'),
@@ -178,6 +207,11 @@ export const STYLE_TARGETS = {
     ...card('.pc-image-card'),
     gap: { sel: '.pc-split-grid', prop: 'gap' },
     maxWidth: { sel: '.pc-image-card', prop: 'max-width' },
+  },
+  StickyScreens: {
+    ...outer('.pc-image-section'),
+    ...card('.pc-image-card'),
+    maxWidth: { sel: '.pc-ss-wrap', prop: 'max-width' },
   },
   BackButton: {
     spaceAbove: { sel: '.pb-wrapper', prop: 'padding-top' },

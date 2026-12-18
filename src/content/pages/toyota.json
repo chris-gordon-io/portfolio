@@ -120,16 +120,9 @@
     },
     {
       "id": "b06",
-      "type": "Image",
+      "type": "StickyScreens",
       "props": {
-        "caption": "Current design — first-time user set-up from car",
-        "images": [
-          {
-            "src": "/images/uploads/toyota-connected-services-carousel.webp",
-            "alt": "Current Connected Services carousel with research notes",
-            "shadow": false
-          }
-        ]
+        "caption": "Current design — first-time user set-up from car"
       }
     },
     {

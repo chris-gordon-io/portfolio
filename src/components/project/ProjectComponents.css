@@ -627,6 +627,107 @@
   background: rgba(39, 39, 55, 0.06);
 }
 
+/* ── New hero: title, summary and a 3-up of key facts ──
+   Top padding clears the fixed nav pill (8px above + 58px tall) and leaves
+   the same 8px gap below it as above it. */
+.pc-newhero-section {
+  padding: 74px var(--space-m) 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.pc-newhero {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 567px;
+  padding: 120px var(--space-l);
+  background: #FDF5F3;
+  border: 1px solid #ffffff;
+  border-radius: var(--radius-lg);
+}
+
+.pc-newhero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  width: 100%;
+  max-width: 900px;
+}
+
+.pc-newhero-title {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+
+.pc-newhero-subtitle {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: -0.3px;
+  color: var(--color-neutral-60);
+  margin: 0;
+}
+
+.pc-newhero-details {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.pc-newhero-detail {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  box-sizing: border-box;
+}
+
+.pc-newhero-detail-label {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.4px;
+  color: var(--color-neutral-100);
+}
+
+.pc-newhero-detail-value {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--color-neutral-60);
+}
+
+/* Hero image card that follows the intro card */
+.pc-newhero-wrap .pc-hero-section {
+  padding: 0 var(--space-m) var(--space-m);
+}
+
+.pc-newhero-wrap .pc-hero {
+  padding-block: var(--space-l);
+}
+
+@media (max-width: 900px) {
+  .pc-newhero {
+    padding: var(--space-xl) var(--space-m);
+  }
+
+  .pc-newhero-details {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
 /* ── Responsive ── */
 @media (max-width: 900px) {
   .pc-section,

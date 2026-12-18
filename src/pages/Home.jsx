@@ -13,7 +13,6 @@ import Button from '../components/Button'
 import HeroGlow from '../components/HeroGlow'
 import BentoArrow from '../components/BentoArrow'
 import toyotaThumb from '../assets/ToyotaThumb.jpg'
-import chrisIcon from '../assets/chris-icon.png'
 import sonyMusicLogo from '../assets/logos/sony-music.png'
 import motorwayLogo from '../assets/logos/motorway.png'
 import toyotaLogo from '../assets/logos/toyota.png'
@@ -171,7 +170,6 @@ export default function Home() {
             <span className="hx-keep hx-unit"><HeroPill
               src="https://framerusercontent.com/images/7JaK76epjAcaHSNBbj2wWGOWQI.jpeg"
               label="Chris"
-              icon={chrisIcon}
               variant="chip"
               cursor="none"
               renderOverlay={({ x, y }) => <ChrisBubble x={x} y={y} />}

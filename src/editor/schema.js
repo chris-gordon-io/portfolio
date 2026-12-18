@@ -26,6 +26,39 @@ export const BLOCK_TYPES = {
       image: { src: '', alt: '' },
     },
   },
+  NewHero: {
+    label: 'New hero',
+    description: 'Title, summary and a 3-up of key facts in the peach card',
+    fields: [
+      { key: 'title', label: 'Title', type: 'text' },
+      { key: 'subtitle', label: 'Summary', type: 'textarea' },
+      {
+        key: 'details',
+        label: 'Key facts',
+        type: 'list',
+        itemLabel: 'Fact',
+        newItem: { label: 'Label', value: 'Value' },
+        fields: [
+          { key: 'label', label: 'Label', type: 'text' },
+          { key: 'value', label: 'Value', type: 'text' },
+        ],
+      },
+      { key: 'background', label: 'Hero card background', type: 'background' },
+      { key: 'image', label: 'Hero image', type: 'image' },
+      { key: 'wide', label: 'Wide image (desktop screenshots)', type: 'toggle' },
+    ],
+    defaults: {
+      title: 'Project title',
+      subtitle: 'What the project was about',
+      background: HERO_BACKGROUNDS[0].value,
+      image: { src: '', alt: '' },
+      details: [
+        { label: 'Company', value: 'Company name' },
+        { label: 'Role', value: 'Your role' },
+        { label: 'Timeline', value: 'How long' },
+      ],
+    },
+  },
   Topline: {
     label: 'Topline',
     description: 'Peach card with the one-line summary',
@@ -124,6 +157,12 @@ export const BLOCK_TYPES = {
       },
     ],
     defaults: { caption: 'Image title', images: [] },
+  },
+  StickyScreens: {
+    label: 'Sticky screens',
+    description: 'Toyota onboarding screens with research post-its that stick on one by one as you scroll',
+    fields: [{ key: 'caption', label: 'Title', type: 'text' }],
+    defaults: { caption: 'Current design' },
   },
   Impact: {
     label: 'Impact',

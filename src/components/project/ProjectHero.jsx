@@ -18,10 +18,11 @@ export default function ProjectHero({
   image,
   wide = false,
   fullWidth = false,
+  devComponent = 'Hero',
 }) {
   const ref = useReveal({ threshold: 0.05, rootMargin: '0px' })
   return (
-    <div className="pc-hero-section" data-dev-component="Hero">
+    <div className="pc-hero-section" data-dev-component={devComponent || undefined}>
       {title && <ProjectTitle title={title} subtitle={subtitle} />}
       <div
         ref={ref}

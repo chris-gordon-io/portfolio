@@ -1,0 +1,353 @@
+/* ─────────────────────────────────────────
+   ProjectStickyScreens (prefix pc-ss-)
+   Everything inside .pc-ss-stage is in Figma px (1252 x 1058); the stage is
+   scaled to fit by the component.
+───────────────────────────────────────── */
+
+/* The track is one viewport tall plus the scroll the notes need. Inside it the
+   card is pinned to the viewport: it scrolls in like any block, then stays put
+   while the notes stick on. */
+.pc-ss-track {
+  position: relative;
+  width: 100%;
+  height: calc(100vh + var(--pc-ss-pin, 0px));
+  box-sizing: border-box;
+}
+
+.pc-ss-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  box-sizing: border-box;
+  /* clear of the floating nav, and the same gutter below as at the sides */
+  padding: 72px var(--space-m) var(--space-m);
+  /* the notes fly in from beyond the viewport edge: clip anything past it so it
+     never adds a horizontal scrollbar */
+  overflow: clip;
+}
+
+.pc-ss-card {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: var(--space-s);
+  height: 100%;
+  padding: var(--space-m) var(--space-l) var(--space-l);
+}
+
+/* the space the stage is fitted into */
+.pc-ss-box {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pc-ss-fit {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.pc-ss-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+/* ── Phone ── */
+.pc-ss-phone {
+  position: absolute;
+  overflow: hidden;
+  background: #262626;
+  color: #fff;
+  font-family: Avenir, 'Avenir Next', var(--font-family), system-ui, sans-serif;
+  text-align: center;
+  box-shadow:
+    0 40px 80px -10px rgba(12, 12, 13, 0.45),
+    0 12px 28px -6px rgba(12, 12, 13, 0.3);
+}
+
+.pc-ss-phone--sm { width: 328.82px; height: 712px; border-radius: 26.305px; }
+.pc-ss-phone--lg { width: 375px;    height: 812px; border-radius: 30px; }
+
+.pc-ss-illustration {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* nav bar: drag handle, title and back button */
+.pc-ss-nav {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.pc-ss-phone--sm .pc-ss-nav { top: 28.94px; height: 70.148px; }
+.pc-ss-phone--lg .pc-ss-nav { top: 33px;    height: 80px; }
+
+.pc-ss-nav__drag {
+  position: absolute;
+  top: 20%;
+  bottom: 75%;
+  left: 46.4%;
+  right: 46.13%;
+  background: #202226;
+  border-radius: 100px;
+}
+
+.pc-ss-nav__title {
+  position: absolute;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fafafa;
+}
+
+.pc-ss-phone--sm .pc-ss-nav__title {
+  inset: 41.08% 29.66% 33.64% 14.16%;
+  font-size: 17.537px;
+  line-height: 26.305px;
+  font-weight: 600;
+}
+
+.pc-ss-phone--lg .pc-ss-nav__title {
+  inset: 48.75% 16.53% 21.25% 16.8%;
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 500;
+}
+
+.pc-ss-nav__back {
+  position: absolute;
+  top: 36.25%;
+  bottom: 3.75%;
+  height: 60%;
+  max-width: none;
+}
+
+.pc-ss-phone--sm .pc-ss-nav__back { left: 14.03px; width: 42.089px; }
+.pc-ss-phone--lg .pc-ss-nav__back { left: 16px;    width: 48px; }
+
+/* headline + body */
+.pc-ss-copy {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.pc-ss-copy p { margin: 0; }
+
+.pc-ss-copy__title { font-weight: 800; }
+.pc-ss-copy__body  { font-weight: 400; }
+
+.pc-ss-phone--sm .pc-ss-copy { top: 348.11px; width: 258.67px; gap: 14.03px; }
+.pc-ss-phone--sm .pc-ss-copy__title { font-size: 21.044px; line-height: 31.567px; white-space: nowrap; }
+.pc-ss-phone--sm .pc-ss-copy__body  { font-size: 14.03px;  line-height: 21.044px; }
+
+.pc-ss-phone--lg .pc-ss-copy { top: 397px; width: 295px; gap: 16px; }
+.pc-ss-phone--lg .pc-ss-copy__title { font-size: 24px; line-height: 36px; }
+.pc-ss-phone--lg .pc-ss-copy__body  { font-size: 16px; line-height: 24px; }
+
+/* pagination dots */
+.pc-ss-dots {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+}
+
+.pc-ss-dots img { display: block; flex-shrink: 0; }
+
+.pc-ss-phone--sm .pc-ss-dots { left: 140.3px; top: 600.64px; gap: 5.261px; }
+.pc-ss-phone--sm .pc-ss-dots img { width: 5.261px; height: 5.261px; }
+.pc-ss-phone--lg .pc-ss-dots { left: 160px; top: 685px; gap: 6px; }
+.pc-ss-phone--lg .pc-ss-dots img { width: 6px; height: 6px; }
+
+/* Skip button */
+.pc-ss-skip {
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: #fafafa;
+  color: #202226;
+  font-weight: 500;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.pc-ss-phone--sm .pc-ss-skip {
+  bottom: 35.23px;
+  left: calc(50% - 12.8px);
+  width: 168.355px;
+  height: 45.596px;
+  border-radius: 87.685px;
+  font-size: 12.276px;
+  line-height: 17.537px;
+}
+
+.pc-ss-phone--lg .pc-ss-skip {
+  bottom: 32px;
+  left: calc(50% + 0.5px);
+  width: 192px;
+  height: 52px;
+  border-radius: 100px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ── Post-it notes (position is scrubbed by scroll: they fly in from off screen) ──
+   The outer element carries the scroll transform and the curled-corner shadows
+   (behind the paper); the paper is the sheet itself. */
+.pc-ss-note {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  will-change: transform;
+}
+
+/* lifted bottom corners: two blurred shadows tucked under the paper, tilted
+   towards each other */
+.pc-ss-note::before,
+.pc-ss-note::after {
+  content: '';
+  position: absolute;
+  bottom: 12px;
+  width: 52%;
+  height: 28%;
+  z-index: -1;
+  box-shadow: 0 16px 14px rgba(35, 35, 59, 0.3);
+}
+
+.pc-ss-note::before { left: 8px;  transform: rotate(-3deg); }
+.pc-ss-note::after  { right: 8px; transform: rotate(3deg); }
+
+.pc-ss-note__paper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 26px 20px 18px;
+  overflow: hidden;
+  /* canary paper: a touch lighter at the top, warmer at the bottom */
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 38%),
+    linear-gradient(180deg, #ffe9a8 0%, #ffe299 55%, #f9d479 100%);
+  border-radius: 1px 1px 3px 1px;
+  box-shadow:
+    0 1px 1px rgba(35, 35, 59, 0.14),
+    0 3px 7px rgba(35, 35, 59, 0.12);
+}
+
+/* paper grain */
+.pc-ss-note__paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.1;
+}
+
+/* the sticky strip along the top: a slightly darker, glossier band */
+.pc-ss-note__paper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(35, 35, 59, 0.06) 0%, rgba(35, 35, 59, 0.02) 100%);
+  border-bottom: 1px solid rgba(35, 35, 59, 0.04);
+}
+
+/* Curled corner: a bottom corner is cut off the sheet and the flap is shown
+   folded back over it, in a lighter shade (the paper's underside), with its own
+   shadow. The sheet's shadow moves to the whole note so it follows the cut shape.
+   --br peels the bottom-right corner, --bl the bottom-left. */
+.pc-ss-note--curl {
+  filter:
+    drop-shadow(0 1px 1px rgba(35, 35, 59, 0.14))
+    drop-shadow(0 3px 6px rgba(35, 35, 59, 0.12));
+}
+
+.pc-ss-note--curl .pc-ss-note__paper { box-shadow: none; }
+
+.pc-ss-note--curl-br .pc-ss-note__paper {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 46px), calc(100% - 46px) 100%, 0 100%);
+}
+
+.pc-ss-note--curl-bl .pc-ss-note__paper {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 46px 100%, 0 calc(100% - 46px));
+}
+
+.pc-ss-note__curl {
+  position: absolute;
+  bottom: 0;
+  width: 46px;
+  height: 46px;
+}
+
+.pc-ss-note__curl::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* the flap lifts off the sheet, so it throws a little shadow back over it */
+.pc-ss-note--curl-br .pc-ss-note__curl {
+  right: 0;
+  filter: drop-shadow(-2px -2px 3px rgba(35, 35, 59, 0.22));
+}
+
+.pc-ss-note--curl-bl .pc-ss-note__curl {
+  left: 0;
+  filter: drop-shadow(2px -2px 3px rgba(35, 35, 59, 0.22));
+}
+
+/* darker at the tip, catching the light along the fold */
+.pc-ss-note--curl-br .pc-ss-note__curl::before {
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  background: linear-gradient(135deg, #efc760 0%, #fbdf8b 45%, #fff1bf 100%);
+}
+
+.pc-ss-note--curl-bl .pc-ss-note__curl::before {
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  background: linear-gradient(225deg, #efc760 0%, #fbdf8b 45%, #fff1bf 100%);
+}
+
+.pc-ss-note p {
+  position: relative;
+  margin: 0;
+  font-family: Caveat, 'Bradley Hand', 'Segoe Print', cursive;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 27px;
+  color: var(--color-neutral-100);
+}
+
+@media (max-width: 768px) {
+  .pc-ss-card {
+    padding-inline: var(--space-m);
+  }
+}
+
+/* No pinning for reduced motion: the block is a normal card with every note showing */
+@media (prefers-reduced-motion: reduce) {
+  .pc-ss-track { height: auto; }
+  .pc-ss-pin { position: static; height: auto; }
+  .pc-ss-card { height: auto; }
+  .pc-ss-box { min-height: 0; }
+}

@@ -4,20 +4,18 @@
   "blocks": [
     {
       "id": "b01",
-      "type": "Hero",
+      "type": "NewHero",
       "props": {
-        "title": "Benchmark",
-        "subtitle": "Laying the foundations and an MVP design system for a B2B construction SaaS",
+        "title": "Benchmark B2B SaaS",
+        "subtitle": "Creating a complex, estimating and reporting tool from the ground up, working closely with Stakeholders, to redefine fragmented workflows into a single, coherent experience. Oh, and building a Design System on the side.",
+        "details": [
+          { "label": "Company", "value": "Benchmark" },
+          { "label": "Role", "value": "Lead Designer" },
+          { "label": "Timeline", "value": "6 Month (contract)" }
+        ],
         "background": "linear-gradient(180deg, #5DD39D 0%, #469E77 100%)",
         "image": { "src": "/images/benchmark-hero.png", "alt": "Benchmark estimating app" },
         "wide": true
-      }
-    },
-    {
-      "id": "b02",
-      "type": "Topline",
-      "props": {
-        "text": "Creating a complex, multi-app estimating and reporting tool from the ground up, working closely with Stakeholders, some of whom weren't even sure how the existing product worked, to redefine fragmented workflows into a single, coherent experience."
       }
     },
     {
