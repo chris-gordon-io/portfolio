@@ -34,6 +34,14 @@ body.cge-editing .reveal {
   transition: none !important;
 }
 
+body.cge-editing .pc-text-reveal .pc-col-heading,
+body.cge-editing .pc-text-reveal .pc-col-body > * {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
 /* Leave room for the panel */
 body.cge-editing #root { margin-right: 340px; }
 body.cge-editing .nav { left: 0; width: calc(100% - 340px); }

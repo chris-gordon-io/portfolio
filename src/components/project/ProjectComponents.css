@@ -116,12 +116,12 @@
 }
 
 .pc-col-heading {
-  flex: 1 0 0;
+  flex: 1 0 0; /* 1/3 */
   min-width: 0;
 }
 
 .pc-col-body {
-  flex: 1 0 0;
+  flex: 2 0 0; /* 2/3 */
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -233,6 +233,48 @@
   width: 100%;
   height: auto;
   display: block;
+}
+
+/* Text sections are 760px wide at most (Metrics shares .pc-content-block and stays at 900) */
+.pc-content-block.pc-text-reveal {
+  max-width: 760px;
+}
+
+/* ── Text section reveal ──
+   The section never moves or fades. Only its text does: it starts a little low,
+   blurred and transparent, then settles up into place — heading first, then each
+   paragraph a beat later. Transform/opacity/filter only, so nothing reflows. */
+.pc-text-reveal .pc-col-heading,
+.pc-text-reveal .pc-col-body > * {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(28px);
+  transition:
+    opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pc-text-reveal.revealed .pc-col-heading,
+.pc-text-reveal.revealed .pc-col-body > * {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+.pc-text-reveal .pc-col-body > :nth-child(1) { transition-delay: 120ms; }
+.pc-text-reveal .pc-col-body > :nth-child(2) { transition-delay: 220ms; }
+.pc-text-reveal .pc-col-body > :nth-child(3) { transition-delay: 320ms; }
+.pc-text-reveal .pc-col-body > :nth-child(n+4) { transition-delay: 420ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-text-reveal .pc-col-heading,
+  .pc-text-reveal .pc-col-body > * {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* ── Headings ── */
@@ -627,11 +669,23 @@
   background: rgba(39, 39, 55, 0.06);
 }
 
+/* A text section straight after the New hero: the 32px already between the hero
+   card and the section counts as space above, so shave it off the top padding to
+   keep the text vertically centred (equal space above and below). */
+[data-block-type="NewHero"] + [data-block-type="Text"] > .pc-section {
+  padding-top: calc(var(--space-xl) - 2 * var(--space-m));
+}
+
+/* Benchmark: stacked image cards sit 16px apart (same as intro → hero image and impact → back button) */
+.bm-page [data-block-type]:has(> .pc-image-section):has(+ [data-block-type] > .pc-image-section) > .pc-image-section {
+  padding-bottom: var(--space-m);
+}
+
 /* ── New hero: title, summary and a 3-up of key facts ──
    Top padding clears the fixed nav pill (8px above + 58px tall) and leaves
    the same 8px gap below it as above it. */
 .pc-newhero-section {
-  padding: 74px var(--space-m) 12px;
+  padding: 74px var(--space-m) var(--space-m);
   width: 100%;
   box-sizing: border-box;
 }
@@ -654,7 +708,7 @@
   flex-direction: column;
   gap: 44px;
   width: 100%;
-  max-width: 900px;
+  max-width: 760px;
 }
 
 .pc-newhero-title {
@@ -664,13 +718,9 @@
 }
 
 
-.pc-newhero-subtitle {
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 28px;
-  letter-spacing: -0.3px;
+/* Type comes from the DS .body-large; only the lighter grey is local */
+.pc-newhero .pc-newhero-subtitle {
   color: var(--color-neutral-60);
-  margin: 0;
 }
 
 .pc-newhero-details {
@@ -684,27 +734,50 @@
   flex: 1 1 0;
   min-width: 0;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: flex-start;
-  gap: 4px;
+  gap: 12px;
   padding: 24px;
   background: #ffffff;
   border-radius: var(--radius-lg);
   box-sizing: border-box;
 }
 
-.pc-newhero-detail-label {
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 28px;
-  letter-spacing: -0.4px;
-  color: var(--color-neutral-100);
+.pc-newhero-detail-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
 }
 
-.pc-newhero-detail-value {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 22px;
+.pc-newhero-detail-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Icon strokes stay a true 1.5px on screen, whatever the icon's size */
+.pc-newhero-detail-icon svg * {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5px;
+}
+
+.pc-newhero-detail-icon {
+  flex: none;
+  display: flex;
+  width: 18px;
+  height: 18px;
+  color: var(--color-neutral-100);
+  /* centre on the first line (the label): 22.4px line vs 18px icon */
+  margin-top: 2.2px;
+}
+
+/* Card copy uses the DS .body; the label is the bold weight, the value the lighter grey */
+.pc-newhero-detail .pc-newhero-detail-label {
+  font-weight: var(--font-weight-bold);
+}
+
+.pc-newhero-detail .pc-newhero-detail-value {
   color: var(--color-neutral-60);
 }
 
@@ -715,6 +788,25 @@
 
 .pc-newhero-wrap .pc-hero {
   padding-block: var(--space-l);
+  box-sizing: border-box;
+  height: 90vh;
+  min-height: 0;
+}
+
+/* The image fits inside the card (never taller than it, never wider than 1200px) */
+.pc-newhero-wrap .pc-hero-image,
+.pc-newhero-wrap .pc-hero-image--wide {
+  height: 100%;
+  min-height: 0;
+}
+
+.pc-newhero-wrap .pc-hero-image img,
+.pc-newhero-wrap .pc-hero-image--wide img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
 
 @media (max-width: 900px) {

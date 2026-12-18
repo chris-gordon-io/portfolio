@@ -49,6 +49,7 @@ export const BLOCKS = {
         title={ctx.text('title', { placeholder: 'Project title' })}
         subtitle={ctx.text('subtitle', { placeholder: 'Summary', multiline: true })}
         details={(p.details ?? []).map((d, i) => ({
+          icon: d.icon,
           label: listText(ctx, 'details', i, 'label', d.label, 'Label'),
           value: listText(ctx, 'details', i, 'value', d.value, 'Value'),
         }))}
