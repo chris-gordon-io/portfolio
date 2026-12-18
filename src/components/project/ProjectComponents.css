@@ -669,11 +669,11 @@
   background: rgba(39, 39, 55, 0.06);
 }
 
-/* A text section straight after the New hero: the 32px already between the hero
-   card and the section counts as space above, so shave it off the top padding to
-   keep the text vertically centred (equal space above and below). */
+/* A text section straight after the New hero: the 16px gutter under the hero image
+   card counts as space above, so shave it off the top padding to keep the text
+   vertically centred (equal space above and below). */
 [data-block-type="NewHero"] + [data-block-type="Text"] > .pc-section {
-  padding-top: calc(var(--space-xl) - 2 * var(--space-m));
+  padding-top: calc(var(--space-xl) - var(--space-m));
 }
 
 /* Benchmark: stacked image cards sit 16px apart (same as intro → hero image and impact → back button) */
@@ -726,7 +726,7 @@
 .pc-newhero-details {
   display: flex;
   flex-direction: row;
-  align-items: center;
+  align-items: stretch; /* cards stay the same height if one wraps */
   gap: 12px;
 }
 

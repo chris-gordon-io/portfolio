@@ -4,20 +4,18 @@
   "blocks": [
     {
       "id": "b01",
-      "type": "Hero",
+      "type": "NewHero",
       "props": {
         "title": "Motorway",
-        "subtitle": "Customer activation journey",
+        "subtitle": "How I ran multiple A/B tests in a high focus area to optimise the customer activation flow and increase primary KPIs multiple times.",
+        "details": [
+          { "icon": "company", "label": "Company", "value": "Motorway" },
+          { "icon": "role", "label": "Role", "value": "Senior Product Designer" },
+          { "icon": "timeline", "label": "Timeline", "value": "Aug 2023 – Aug 2024" }
+        ],
         "background": "linear-gradient(180deg, #0560cc 0%, #063165 100%)",
         "image": { "src": "/images/motorway-hero.png", "alt": "Motorway offer select page on desktop and mobile" },
         "wide": true
-      }
-    },
-    {
-      "id": "b02",
-      "type": "Topline",
-      "props": {
-        "text": "How I ran multiple A/B tests in a high focus area to optimise the customer activation flow and increase primary KPIs multiple times."
       }
     },
     {

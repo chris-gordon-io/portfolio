@@ -97,7 +97,10 @@ export const BLOCK_TYPES = {
   Hypothesis: {
     label: 'Hypothesis',
     description: 'Boxed hypothesis statement',
-    fields: [{ key: 'text', label: 'Text', type: 'richtext' }],
+    fields: [
+      { key: 'label', label: 'Eyebrow', type: 'text', placeholder: 'Hypothesis' },
+      { key: 'text', label: 'Text', type: 'richtext' },
+    ],
     defaults: { text: 'We believe that…' },
   },
   Metrics: {

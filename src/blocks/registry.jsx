@@ -80,7 +80,11 @@ export const BLOCKS = {
     ),
   },
   Hypothesis: {
-    render: (p, ctx) => <ProjectHypothesis>{ctx.text('text', { rich: true, multiline: true })}</ProjectHypothesis>,
+    render: (p, ctx) => (
+      <ProjectHypothesis label={ctx.text('label', { placeholder: 'Hypothesis' }) || 'Hypothesis'}>
+        {ctx.text('text', { rich: true, multiline: true })}
+      </ProjectHypothesis>
+    ),
   },
   Impact: {
     render: (p, ctx) => <ProjectImpact>{ctx.text('text', { rich: true, multiline: true })}</ProjectImpact>,
