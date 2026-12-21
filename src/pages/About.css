@@ -30,8 +30,8 @@
   grid-template-columns: 1.1fr 1fr 1.1fr 1.1fr;
   grid-template-rows: 1fr 1fr 1.1fr;
   gap: 12px;
-  /* nav pill bottom is at 66px; +12px matches the gap between cells */
-  padding: 78px var(--space-m) 24px;
+  /* same space above as at the sides; the nav pill floats over the grid */
+  padding: var(--space-m) var(--space-m) 24px;
   height: 110vh;
   box-sizing: border-box;
 }
@@ -272,11 +272,11 @@
      it) is just what is needed to keep --cv-clear between copy and pages:
        space = max(0, copy height + 2 × (pages height + clearance) − card height)
      The card is 2 grid rows of the 110vh bento (see .bento), which comes to
-     roughly 70.97vh − 69.3px on desktop. */
+     roughly 70.97vh − 29.3px on desktop. */
   --cv-text-h: 184px;   /* height of the copy block (one-line subline) */
   --cv-pages-h: 180px;  /* how far the fanned pages reach up from the card bottom */
   --cv-clear: 23px;     /* tuned so the real gap to the pages is ~14px (allows for the card's border and padding) */
-  --cv-card-h: calc(70.97vh - 69.3px);
+  --cv-card-h: calc(70.97vh - 29.3px);
   --cv-fan-space: max(0px, calc(var(--cv-text-h) + 2 * (var(--cv-pages-h) + var(--cv-clear)) - var(--cv-card-h)));
 }
 
@@ -505,7 +505,7 @@
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto;
     height: auto;
-    padding: 80px 24px 24px;
+    padding: 24px;
   }
 
   .bento-cell--a { grid-column: 1 / 2; grid-row: auto; min-height: 160px; }
