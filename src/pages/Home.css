@@ -255,10 +255,61 @@
   padding: 0;
 }
 
+/* Project carousel: 2¼ cards in view. The row bleeds to the panel's edges so the
+   quarter card runs off the right-hand side. */
+.project-carousel {
+  display: flex;
+  flex-direction: column;
+}
+
 .project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
   gap: var(--space-m);
+  margin: 0 calc(-1 * var(--space-m));
+  padding: 0 var(--space-m);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-m);
+  scrollbar-width: none;
+}
+
+.project-grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* In view from the left gutter to the panel edge = 100% + one gutter
+   = 2.25 cards + 2 gaps */
+.project-grid > * {
+  flex: 0 0 calc((100% - var(--space-m)) / 2.25);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.carousel-arrows {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.carousel-arrow {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: #ffffff;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.carousel-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .project-card {
@@ -272,17 +323,19 @@
 
 
 .project-image {
-  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
   border-radius: var(--radius-lg);
   overflow: hidden;
   width: 100%;
-  background: var(--color-border);
 }
 
 .project-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  flex: none;
+  width: 100%; /* mockups override this so their phones match in height */
+  height: auto;
   display: block;
 }
 
@@ -355,7 +408,13 @@
   }
 
   .project-grid {
-    grid-template-columns: 1fr;
+    margin: 0 -24px;
+    padding: 0 24px;
+    scroll-padding-inline: 24px;
+  }
+
+  .project-grid > * {
+    flex-basis: 85%;
   }
 
 }
