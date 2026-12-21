@@ -70,6 +70,7 @@ export default function ProjectNewHero({ title, subtitle, details = [], image, b
   const ref = useReveal()
   return (
     <div className="pc-newhero-wrap" data-dev-component="New hero">
+    {image && <ProjectHero background={background || undefined} image={image} wide={wide} devComponent={null} />}
     <div ref={ref} className="pc-newhero-section reveal reveal--hero">
       <div className="pc-newhero">
         <div className="pc-newhero-content">
@@ -93,7 +94,6 @@ export default function ProjectNewHero({ title, subtitle, details = [], image, b
         </div>
       </div>
     </div>
-    {image && <ProjectHero background={background || undefined} image={image} wide={wide} devComponent={null} />}
     </div>
   )
 }
