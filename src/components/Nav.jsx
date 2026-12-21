@@ -22,6 +22,10 @@ export default function Nav() {
   const [open, setOpen] = useState(() => introPlayed || reducedMotion())
   // Collapsed to just the logo while scrolling down, reopened on scroll up
   const [collapsed, setCollapsed] = useState(false)
+  // A mouse over the collapsed circle opens it again
+  const [hovered, setHovered] = useState(false)
+  const expanded = open && (!collapsed || hovered)
+  const hoverEl = useRef(null)
   const introPending = useRef(!open)
   const pillRef = useRef(null)
   const navPillRef = useRef(null)
@@ -67,6 +71,7 @@ export default function Nav() {
 
   function moveTo(e) {
     const el = e.currentTarget
+    hoverEl.current = el
     // offsetLeft/offsetTop are relative to the pill's padding box — the same
     // box position:absolute uses — so this stays pixel-aligned even though
     // the pill has a border (getBoundingClientRect diffing was off by the
@@ -99,12 +104,19 @@ export default function Nav() {
   }
 
   function hide() {
+    hoverEl.current = null
     setPill(p => ({ ...p, opacity: 0 }))
   }
 
   return (
     <nav className="nav">
-      <div ref={navPillRef} className={`nav-pill${open && collapsed ? ' nav-pill--scrolled' : ''}`} onMouseLeave={hide}>
+      <div
+        ref={navPillRef}
+        className="nav-pill"
+        // Mouse only: a tap on touch screens should just follow the logo link
+        onPointerEnter={e => { if (e.pointerType === 'mouse') setHovered(true) }}
+        onMouseLeave={() => { setHovered(false); hide() }}
+      >
 
         {/* Sliding background pill */}
         <div
@@ -123,16 +135,20 @@ export default function Nav() {
         <Link
           to="/"
           className="nav-logo"
-          onMouseEnter={e => { moveTo(e); setLogoTrigger(n => n + 1) }}
+          // no highlight while collapsed: it would stretch as the pill opens
+          onMouseEnter={e => { if (!collapsed) moveTo(e); setLogoTrigger(n => n + 1) }}
           onClick={e => { e.preventDefault(); window.location.href = '/#work'; window.lenis?.scrollTo('#work') }}
         >
           <CGLogo size={20} trigger={logoTrigger} />
         </Link>
         <div
-          className={`nav-links${open && !collapsed ? ' nav-links--open' : ''}`}
+          className={`nav-links${expanded ? ' nav-links--open' : ''}`}
           // Wink once the intro lands (links fully expanded), as a full stop
           onTransitionEnd={e => {
-            if (e.target === e.currentTarget && e.propertyName === 'grid-template-columns' && open && !collapsed && introPending.current) {
+            if (e.target !== e.currentTarget || e.propertyName !== 'grid-template-columns' || !expanded) return
+            // the pill has just changed width, so re-measure a highlight placed mid-way
+            if (hoverEl.current) moveTo({ currentTarget: hoverEl.current })
+            if (introPending.current) {
               introPending.current = false
               setLogoTrigger(n => n + 1)
             }

@@ -231,6 +231,7 @@
 
 /* ── Work ── */
 .work {
+  scroll-margin-top: 62px; /* jumps to #work stop short, so the carousel arrows clear the nav logo */
   padding: 0 var(--space-m);
   display: flex;
   flex-direction: column;
@@ -260,6 +261,7 @@
 .project-carousel {
   display: flex;
   flex-direction: column;
+  gap: var(--space-m);
 }
 
 .project-grid {

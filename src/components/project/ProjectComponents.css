@@ -695,10 +695,10 @@
 }
 
 /* ── New hero: title, summary and a 3-up of key facts ──
-   Top padding clears the fixed nav pill (8px above + 58px tall) and leaves
+   Top padding clears the fixed nav pill (8px above + 54px tall) and leaves
    the same 8px gap below it as above it. */
 .pc-newhero-section {
-  padding: 74px var(--space-m) var(--space-m);
+  padding: 70px var(--space-m) var(--space-m);
   width: 100%;
   box-sizing: border-box;
 }

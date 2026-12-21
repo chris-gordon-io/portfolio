@@ -205,11 +205,6 @@ function ProjectCarousel({ projects }) {
 
   return (
     <div className="project-carousel">
-      <div id="project-grid" ref={ref} className="project-grid" onScroll={update} data-lenis-prevent-horizontal>
-        {projects.map(project => (
-          <ProjectCardWithCursor key={project.to} project={project} />
-        ))}
-      </div>
       <div className="carousel-arrows">
         <button type="button" className="carousel-arrow" aria-label="Previous projects" disabled={edge.start} onClick={() => step(-1)}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
@@ -217,6 +212,11 @@ function ProjectCarousel({ projects }) {
         <button type="button" className="carousel-arrow" aria-label="Next projects" disabled={edge.end} onClick={() => step(1)}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </button>
+      </div>
+      <div id="project-grid" ref={ref} className="project-grid" onScroll={update} data-lenis-prevent-horizontal>
+        {projects.map(project => (
+          <ProjectCardWithCursor key={project.to} project={project} />
+        ))}
       </div>
     </div>
   )
