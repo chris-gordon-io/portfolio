@@ -86,7 +86,7 @@
 /* Glyph's ink sits ~1.4px right / ~1.7px high of its (centred) bounding box;
    nudge it back optically so it reads centred in the circle */
 .nav-logo svg {
-  transform: translate(-1px, 1px);
+  transform: translate(-0.8px, 0.8px);
   /* The artwork touches the viewBox edges on the left and right, so the
      antialiased fringe there was being clipped flat */
   overflow: visible;

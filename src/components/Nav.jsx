@@ -126,7 +126,7 @@ export default function Nav() {
           onMouseEnter={e => { moveTo(e); setLogoTrigger(n => n + 1) }}
           onClick={e => { e.preventDefault(); window.location.href = '/#work'; window.lenis?.scrollTo('#work') }}
         >
-          <CGLogo size={24} trigger={logoTrigger} />
+          <CGLogo size={20} trigger={logoTrigger} />
         </Link>
         <div
           className={`nav-links${open && !collapsed ? ' nav-links--open' : ''}`}
