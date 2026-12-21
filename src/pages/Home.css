@@ -270,8 +270,8 @@
   padding: 0;
 }
 
-/* Project carousel: 2¼ cards in view. The row bleeds to the panel's edges so the
-   quarter card runs off the right-hand side. */
+/* Project carousel: about 2.4 cards in view. The row bleeds to the panel's edges so
+   the part card runs off the right-hand side. */
 .project-carousel {
   display: flex;
   flex-direction: column;
@@ -294,10 +294,8 @@
   display: none;
 }
 
-/* In view from the left gutter to the panel edge = 100% + one gutter
-   = 2.25 cards + 2 gaps */
 .project-grid > * {
-  flex: 0 0 calc((100% - var(--space-m)) / 2.25);
+  flex: 0 0 calc((100% - var(--space-m)) / 2.4);
   min-width: 0;
   scroll-snap-align: start;
 }
@@ -431,7 +429,7 @@
   }
 
   .project-grid > * {
-    flex-basis: 85%;
+    flex-basis: 80%;
   }
 
 }
