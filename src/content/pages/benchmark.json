@@ -31,6 +31,14 @@
       }
     },
     {
+      "id": "b05",
+      "type": "Image",
+      "props": {
+        "caption": "Work Break Down Structure Screen",
+        "images": [{ "src": "/images/benchmark/benchmark-1.png", "alt": "Work Break Down Structure Screen" }]
+      }
+    },
+    {
       "id": "b04",
       "type": "Text",
       "props": {
@@ -38,14 +46,6 @@
         "body": [
           { "style": "body", "html": "Benchmarks current workflow involved multiple Apps (including Excel) and ran on a legacy tech stack that was no longer fit for purpose. We had the opportunity to design a whole new experience … Users also needed a way to maintain visibility of Items across whole projects." }
         ]
-      }
-    },
-    {
-      "id": "b05",
-      "type": "Image",
-      "props": {
-        "caption": "Work Break Down Structure Screen",
-        "images": [{ "src": "/images/benchmark/benchmark-1.png", "alt": "Work Break Down Structure Screen" }]
       }
     },
     {

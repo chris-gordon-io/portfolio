@@ -322,7 +322,8 @@
   font-weight: 500;
   color: #7B7B89;
   text-align: center;
-  margin: 0;
+  /* 40px to the image: the card's 16px gap plus this */
+  margin: 0 0 calc(var(--space-l) - var(--space-m));
   width: 100%;
 }
 
@@ -682,6 +683,15 @@
 /* Benchmark: stacked image cards sit 16px apart (same as intro → hero image and impact → back button) */
 .bm-page [data-block-type]:has(> .pc-image-section):has(+ [data-block-type] > .pc-image-section) > .pc-image-section {
   padding-bottom: var(--space-m);
+}
+
+/* Benchmark: the Impact card has the same 16px above it as at its sides and below */
+.bm-page [data-block-type]:has(+ [data-block-type="Impact"]) > .pc-image-section {
+  padding-bottom: 0;
+}
+
+.bm-page [data-block-type="Impact"] > .pc-impact-section {
+  padding-top: var(--space-m);
 }
 
 /* ── New hero: title, summary and a 3-up of key facts ──
