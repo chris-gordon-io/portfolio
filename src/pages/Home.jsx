@@ -90,8 +90,19 @@ const projects = [
     artShift: '0.55%',
   },
   {
+    to: '/project/stepstone',
+    name: 'Stepstone First Job Search',
+    description: 'Turning a blank search into a personalised one',
+    tags: ['Mobile', 'Onboarding', 'Growth'],
+    background: 'linear-gradient(180deg, #C0E9E7 0%, #EFF0E8 100%)', // sampled from the job search card in the screens
+    art: '/images/work/stepstone.webp',
+    artWidth: '94.75%', // 1516 / 1600
+    artShift: '5.21%',
+    disabled: true, // no project page yet
+  },
+  {
     to: '/project/benchmark',
-    name: 'Benchmark',
+    name: 'Benchmark Estimating Platform',
     description: 'Web App for managing cost and carbon',
     tags: ['Web App', 'B2B SaaS', 'Design System'],
     background: 'linear-gradient(180deg, #5CD29D 0%, #469E76 100%)',
@@ -111,7 +122,7 @@ const projects = [
   },
   {
     to: '/project/tu-help-pages',
-    name: 'Tu',
+    name: 'Tu Help Experience',
     description: 'Reimagining the Help experience for TU Web',
     tags: ['Benchmarking', 'Design System', 'Cross Squad'],
     background: 'linear-gradient(180deg, #52525E 0%, #010101 100%)',
@@ -156,8 +167,8 @@ function ProjectCardWithCursor({ project }) {
           <ProjectCursor
             x={pos.x}
             y={pos.y}
-            label={project.disabled ? 'Sorry, not ready right now' : project.name}
-            hideArrow={project.disabled}
+            label={project.name}
+            locked={project.disabled}
           />
         )}
       </Link>

@@ -20,6 +20,13 @@
   transform: translate(-50%, -50%);
 }
 
+.project-cursor--locked {
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+}
+
 .project-cursor-label {
   font-size: 16px;
   font-weight: 500;

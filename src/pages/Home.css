@@ -371,8 +371,8 @@
 .project-tags li {
   font-size: 12px;
   font-weight: 500;
-  padding: 3px 10px;
-  border: 1px solid var(--color-border);
+  padding: 4px 11px; /* 1px extra stands in for the old border, so the chip size is unchanged */
+  background: #ffffff;
   border-radius: var(--radius-full);
   color: var(--color-muted);
 }

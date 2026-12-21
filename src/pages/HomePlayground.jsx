@@ -152,8 +152,8 @@ function StackCard({ project, index }) {
           <ProjectCursor
             x={pos.x}
             y={pos.y}
-            label={project.disabled ? 'Sorry, not ready right now' : project.name}
-            hideArrow={project.disabled}
+            label={project.name}
+            locked={project.disabled}
           />
         )}
       </Link>
