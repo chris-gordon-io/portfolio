@@ -9,7 +9,6 @@ import useHeroScrollFade from '../hooks/useHeroScrollFade'
 import CGLogo from '../components/CGLogo'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
-import Button from '../components/Button'
 import HeroGlow from '../components/HeroGlow'
 import BentoArrow from '../components/BentoArrow'
 import sonyMusicLogo from '../assets/logos/sony-music.png'
@@ -177,7 +176,7 @@ function ProjectCardWithCursor({ project }) {
 }
 
 // Horizontal, snapping row of project cards: swipe / trackpad, or the arrows for mouse users.
-function ProjectCarousel({ projects }) {
+function ProjectCarousel({ projects, children }) {
   const ref = useRef(null)
   const [edge, setEdge] = useState({ start: true, end: false })
 
@@ -206,6 +205,7 @@ function ProjectCarousel({ projects }) {
   return (
     <div className="project-carousel">
       <div className="carousel-arrows">
+        {children}
         <button type="button" className="carousel-arrow" aria-label="Previous projects" disabled={edge.start} onClick={() => step(-1)}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
         </button>
@@ -259,25 +259,23 @@ export default function Home() {
             <Words>{' leading strategy across multiple squads.'}</Words>
           </p>
         </div>
-
-        {/* Secondary CTA, 12px above the project card container */}
-        <Button
-          variant="secondary"
-          size="sm"
-          className="hero-cta"
-          onClick={() => {
-            if (window.lenis) window.lenis.scrollTo('#work')
-            else document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
-          }}
-        >
-          Selected work
-        </Button>
       </section>
 
       {/* Work — cards stagger in on scroll */}
       <section id="work" className="work">
         <div className="work-bottom">
-          <ProjectCarousel projects={projects} />
+          <ProjectCarousel projects={projects}>
+            <button
+              type="button"
+              className="work-cta"
+              onClick={() => {
+                if (window.lenis) window.lenis.scrollTo('#work')
+                else document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
+              }}
+            >
+              Selected work
+            </button>
+          </ProjectCarousel>
           <Footer />
         </div>
       </section>
