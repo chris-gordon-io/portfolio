@@ -827,6 +827,15 @@
   object-fit: contain;
 }
 
+/* Stepstone's hero export has its soft shadow cut off hard at the bottom of the file,
+   which draws a visible edge ~40px above the card's real edge and makes the gap to the
+   next card look bigger. Fade the shadow out over the last 10% of the image (the phones
+   end at ~90%) so the card's own edge is the only one you see. */
+.ss-page .pc-hero-image img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
+}
+
 @media (max-width: 900px) {
   .pc-newhero {
     padding: var(--space-xl) var(--space-m);

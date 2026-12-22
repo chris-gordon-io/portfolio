@@ -25,7 +25,8 @@
         "body": [
           { "style": "body-large", "html": "A bold new experience, designed for desktop." },
           { "style": "body", "html": "Stepstone's Director of Design had created a brand new First Job Search experience to help people starting out build a profile and get matched to roles. I was asked to design the mobile screens." },
-          { "style": "body", "html": "On a phone, the concept didn't hold up. There was a five-step hint tour inside the onboarding, copy that repeated itself, and form fields that filled whole pages. Once the keyboard opened, the call to action could be two scrolls away and hard to spot through the visual noise." }
+          { "style": "body", "html": "On a phone, the concept didn't hold up. There was a five-step hint tour inside the onboarding, copy that repeated itself, and form fields that filled whole pages. Once the keyboard opened, the call to action could be two scrolls away and hard to spot through the visual noise." },
+          { "style": "body", "html": "Even on desktop, a lot of the UI sat outside the initial viewport. Every page led with oversized headlines and subheadlines that were essentially form labels, only more verbose, and they pushed the fields and the next step below the fold. The call to action also sat in a different place on every desktop page, so people had to hunt for it." }
         ]
       }
     },
@@ -75,7 +76,8 @@
         "body": [
           { "style": "body-large", "html": "A strong engine for profile data, and a clear next step." },
           { "style": "body", "html": "The new flow did well at collecting CVs, which Stepstone uses to build profiles and match people to roles." },
-          { "style": "body", "html": "The number of steps was locked in early, and I flagged that it was still too many for mobile. Launch data confirmed it, with significant drop-off across the flow, which gave the team clear evidence for shortening it next." }
+          { "style": "body", "html": "The number of steps was locked in early, and I flagged that it was still too many for mobile. Launch data confirmed it, with significant drop-off across the flow, which gave the team clear evidence for shortening it next." },
+          { "style": "body", "html": "The learnings from mobile carried over to desktop too, and Stepstone later added a sticky CTA there as well." }
         ]
       }
     },
