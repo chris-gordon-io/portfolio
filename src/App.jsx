@@ -43,6 +43,7 @@ function ScrollApp() {
         <Route path="/about" element={<About />} />
         <Route path="/project/motorway" element={<ProjectPage slug="motorway" />} />
         <Route path="/project/toyota" element={<ProjectPage slug="toyota" />} />
+        <Route path="/project/stepstone" element={<ProjectPage slug="stepstone" />} />
         <Route path="/project/tu-help-pages" element={<ProjectPage slug="tu-help-pages" />} />
         <Route path="/project/2" element={<Project2 />} />
         <Route path="/project/3" element={<Project3 />} />

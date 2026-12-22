@@ -97,7 +97,7 @@ const projects = [
     art: '/images/work/stepstone.webp',
     artWidth: '94.75%', // 1516 / 1600
     artShift: '5.21%',
-    disabled: true, // no project page yet
+    disabled: true, // page is live by direct link only
   },
   {
     to: '/project/benchmark',

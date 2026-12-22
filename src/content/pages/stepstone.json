@@ -1,0 +1,91 @@
+{
+  "title": "Stepstone",
+  "pageClass": "ss-page",
+  "blocks": [
+    {
+      "id": "s01",
+      "type": "NewHero",
+      "props": {
+        "title": "Stepstone First Job Search",
+        "subtitle": "How I took a desktop-first onboarding concept and cut it back until every step worked in a single mobile viewport.",
+        "details": [
+          { "icon": "company", "label": "Company", "value": "Stepstone" },
+          { "icon": "role", "label": "Role", "value": "Senior Product Designer" },
+          { "icon": "timeline", "label": "Timeline", "value": "1 month design, 3 months QA" }
+        ],
+        "background": "linear-gradient(180deg, #C0E9E7 0%, #EFF0E8 100%)",
+        "image": { "src": "/images/work/stepstone.webp", "alt": "Stepstone First Job Search mobile screens" }
+      }
+    },
+    {
+      "id": "s02",
+      "type": "Text",
+      "props": {
+        "heading": "The brief",
+        "body": [
+          { "style": "body-large", "html": "A bold new experience, designed for desktop." },
+          { "style": "body", "html": "Stepstone's Director of Design had created a brand new First Job Search experience to help people starting out build a profile and get matched to roles. I was asked to design the mobile screens." },
+          { "style": "body", "html": "On a phone, the concept didn't hold up. There was a five-step hint tour inside the onboarding, copy that repeated itself, and form fields that filled whole pages. Once the keyboard opened, the call to action could be two scrolls away and hard to spot through the visual noise." }
+        ]
+      }
+    },
+    {
+      "id": "s03",
+      "type": "Image",
+      "props": {
+        "caption": "Key screens",
+        "images": [
+          { "src": "/images/stepstone/placeholder.svg", "alt": "Placeholder for Stepstone screen", "caption": "Screen one" },
+          { "src": "/images/stepstone/placeholder.svg", "alt": "Placeholder for Stepstone screen", "caption": "Screen two" }
+        ]
+      }
+    },
+    {
+      "id": "s04",
+      "type": "Text",
+      "props": {
+        "heading": "Reduce, reduce, reduce",
+        "body": [
+          { "style": "body-large", "html": "One view, one task, one clear next step." },
+          { "style": "body", "html": "I went through every screen and removed anything that didn't help someone move forward:" },
+          { "style": "body", "html": "• Removed the five-step hint tour" },
+          { "style": "body", "html": "• Cut repeated and wordy copy down to what people needed" },
+          { "style": "body", "html": "• Moved inputs into native bottom sheets, so forms no longer took over the page" },
+          { "style": "body", "html": "• Added a sticky CTA, so the next step was always in reach" },
+          { "style": "body", "html": "• Fitted each step into a single viewport" },
+          { "style": "body", "html": "The Director of Design backed the biggest changes, including dropping the hints, the native bottom sheets and the sticky CTA." }
+        ]
+      }
+    },
+    {
+      "id": "s05",
+      "type": "Image",
+      "props": {
+        "caption": "Prototype",
+        "images": [
+          { "src": "/images/stepstone/placeholder.svg", "alt": "Placeholder for Stepstone prototype" }
+        ]
+      }
+    },
+    {
+      "id": "s06",
+      "type": "Text",
+      "props": {
+        "heading": "What launch taught us",
+        "body": [
+          { "style": "body-large", "html": "A strong engine for profile data, and a clear next step." },
+          { "style": "body", "html": "The new flow did well at collecting CVs, which Stepstone uses to build profiles and match people to roles." },
+          { "style": "body", "html": "The number of steps was locked in early, and I flagged that it was still too many for mobile. Launch data confirmed it, with significant drop-off across the flow, which gave the team clear evidence for shortening it next." }
+        ]
+      }
+    },
+    {
+      "id": "s07",
+      "type": "Impact",
+      "props": {
+        "text": "I turned a desktop-heavy concept into a focused mobile flow, with every step in one view and the next action always in reach, and my call on the number of steps gave the team a clear direction for what to fix next."
+      }
+    },
+    { "id": "s08", "type": "BackButton", "props": {} }
+  ]
+}
