@@ -21,7 +21,7 @@
       "id": "s02",
       "type": "Text",
       "props": {
-        "heading": "The brief",
+        "heading": "About",
         "body": [
           { "style": "body-large", "html": "A bold new experience, designed for desktop." },
           { "style": "body", "html": "Stepstone's Director of Design had created a brand new First Job Search experience to help people starting out build a profile and get matched to roles. I was asked to design the mobile screens." },
@@ -45,7 +45,7 @@
       "id": "s04",
       "type": "Text",
       "props": {
-        "heading": "Reduce, reduce, reduce",
+        "heading": "Reduce,\nreduce,\nreduce",
         "body": [
           { "style": "body-large", "html": "One view, one task, one clear next step." },
           { "style": "body", "html": "I went through every screen and removed anything that didn't help someone move forward:" },

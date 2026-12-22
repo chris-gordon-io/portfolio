@@ -19,15 +19,28 @@
   background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid #ffffff;
+  /* The 1px edge is drawn by ::before so it can fade out below the middle */
+  border: 1px solid transparent;
   border-radius: var(--radius-full);
   box-shadow: 0px 4px 40px 0px rgba(39, 39, 55, 0.1);
   position: relative;
   pointer-events: all;
 }
 
+/* White edge stroke: full on the top half, gone by the vertical middle */
+.nav-pill::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid #ffffff;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 50%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 50%);
+}
+
 /* Links expand sideways out of the logo circle (grid 0fr -> 1fr animates the
-   intrinsic width). The 4px right padding lives on the track, not the pill, so
+   intrinsic width). The right padding lives on the track, not the pill, so
    the collapsed pill is a perfect circle. */
 .nav-links {
   display: grid;
@@ -52,7 +65,9 @@
 
 .nav-links-track {
   display: flex;
-  padding-right: 4px;
+  /* 6.5px + 2px pill padding + 1px border = 9.5px after "Email", the same as the
+     gap above and below the 35px-tall highlight in the 54px pill */
+  padding-right: 6.5px;
 }
 
 /* Sliding background pill — positioned by its left/right edges (see Nav.jsx,

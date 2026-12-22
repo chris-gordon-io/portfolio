@@ -110,6 +110,11 @@
   min-width: 0;
 }
 
+/* A line break typed into a heading (e.g. "Reduce,\nreduce,\nreduce") is honoured */
+.pc-col-heading h2 {
+  white-space: pre-line;
+}
+
 .pc-col-body {
   flex: 2 0 0; /* 2/3 */
   min-width: 0;
